@@ -1,6 +1,6 @@
 ## Algorithm
 
-To detect outliers within a distribution of data points, a method based on [1] is used. By subtracting the 1st Quantile `Q1` from 3rd Quantile `Q3` we get a robust statistics called *Inter Quartile Range (IQR)*. A value `y` of this distribution is then considered as an outlier, if either `y > Q3 + k*IQR`
+To detect outliers within a distribution of data points, a method based on [1] is used. By subtracting the 1st Quantile `Q1` from the 3rd Quantile `Q3` we get a robust statistics called *Inter Quartile Range (IQR)*. A value `y` of this distribution is then considered as an outlier, if either `y > Q3 + k*IQR` or `y < Q1 - k*IQR` is given. The free parameter `k` is typically set to 1.5, but can be chosen freely to set the sensitivity of detection.
 
 
 the the use of the *Inter Quartile Range (IQR)* which is defined by difference 
