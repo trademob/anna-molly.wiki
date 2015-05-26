@@ -6,7 +6,7 @@ The basic idea of *Seasonal Trend Decomposition* is to filter out seasonality an
 
 There are three options to define the deviation:
 
-1. 'error =  raw_input - stl_trend - stl_seasonal'
+1. ´error =  raw_input - stl_trend - stl_seasonal´
 
 
 ## References
