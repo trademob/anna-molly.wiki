@@ -6,24 +6,25 @@ The basic idea of *Seasonal Trend Decomposition* is to filter out seasonality an
 
 There are three options to define the type of deviation:
 
-1. stl: `error =  raw_input - stl_seasonal - stl_trend`
-2. median: `error =  raw_input - stl_seasonal - median(raw_input)`
-3. norm: `error =  (raw_input - stl_seasonal - stl_trend) / (stl_seasonal + stl_trend)`
+* *stl* `error =  raw_input - stl_seasonal - stl_trend`
+* *median* `error =  raw_input - stl_seasonal - median(raw_input)`
+* *norm* `error =  (raw_input - stl_seasonal - stl_trend) / (stl_seasonal + stl_trend)`
 
 For the evaluation of the error, there are two options: 
-
-*Tukeys Outlier Filter*
-
-Similar to the Plugin itself, the 25th and 75th quantiles of the error distribution are calculated and 
-if `input < quantile_25 + iqr_scaling * iqr => flag = -1`
-if `input > quantile_75 + iqr_scaling * iqr => flag = 1`
-where `k` is a free choosable parameter (`default k = 1.5`)
 
 *Quantile Method*
 
 Based on the free parameter `alpha`, the anomaly flag gets set according:
-if `input < quantile(alpha/2) => flag = -1`
-if `input > quantile(1 - alpha/2) => flag = 1` 
+* if `input < quantile(alpha/2) => flag = -1`
+* if `input > quantile(1 - alpha/2) => flag = 1` 
+
+*Tukeys Outlier Filter*
+
+Similar to the Plugin itself, the 25th and 75th quantiles of the error distribution are calculated and 
+* `input < quantile_25 + iqr_scaling * iqr => flag = -1`
+* `input > quantile_75 + iqr_scaling * iqr => flag = 1`
+where `k` is a free choosable parameter (`default k = 1.5`)
+
 
 
 
