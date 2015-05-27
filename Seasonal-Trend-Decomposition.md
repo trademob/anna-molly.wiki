@@ -58,9 +58,12 @@ Example:
 * **error_type** Type of Error (see above)
 * **default** used default value for missing datapoints 
 * **error_type** Error Handling (see above)
-* **error_params** "scaling": 2,
-                  "min_th_up": 0.1,
-                  "min_th_low": -0.1,
+* **error_params:iqr_scaling** IQR Scaling Factor (Tukeys Method only)
+* **error_params:alpha** Cutoff Percentage (Quantile Method only)
+* optional **error_params:min_th_low** minimum threshold which has to be fallen below before setting the error flag (both methods)
+* **error_params:min_th_up** minimum threshold which has to exceeded before setting the error flag (both methods)
+
+
 ## References
 
 [1] https://stat.ethz.ch/R-manual/R-patched/library/stats/html/stl.html
