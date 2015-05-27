@@ -28,6 +28,29 @@ Similar to the Plugin itself, the 25th and 75th quantiles of the error distribut
 where `iqr_scaling` is a free choosable parameter (default: `iqr_scaling = 1.5`)
 
 
+## Configuration
+
+Example: 
+
+`
+{  
+    "SeasonalDecomposition": {
+        "service1:requests": {
+            "metric": "service1.requests.count",
+            "period_length": 5,
+            "seasons": 2,
+            "error_type": "norm",
+            "default": 0,
+            "error_handling": "tukey",
+            "error_params": {
+                "scaling": 2,
+                "min_th_up": 0.1,
+                "min_th_low": -0.1,
+            }
+        }
+    }
+}
+`
 
 
 
