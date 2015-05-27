@@ -32,7 +32,7 @@ where `iqr_scaling` is a free choosable parameter (default: `iqr_scaling = 1.5`)
 
 Example: 
 
-`
+```json
 {  
     "SeasonalDecomposition": {
         "service1:requests": {
@@ -50,7 +50,7 @@ Example:
         }
     }
 }
-`
+```
 
 
 
