@@ -60,8 +60,8 @@ Example:
 * **error_type** Error Handling (see above)
 * **error_params:iqr_scaling** IQR Scaling Factor (Tukeys Method only)
 * **error_params:alpha** Cutoff Percentage (Quantile Method only)
-* [optional]**error_params:min_th_low** minimum threshold which has to be fallen below before setting the error flag (both methods)
-* [optional]**error_params:min_th_up** minimum threshold which has to exceeded before setting the error flag (both methods)
+* [optional] **error_params:min_th_low** minimum threshold which has to be fallen below before setting the error flag (both methods)
+* [optional] **error_params:min_th_up** minimum threshold which has to exceeded before setting the error flag (both methods)
 
 
 ## References
