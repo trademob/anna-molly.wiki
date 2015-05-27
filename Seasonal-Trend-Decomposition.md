@@ -52,7 +52,8 @@ Example:
     }
 }
 ```
-
+* **metric** Regex for TimeStamped Metric Values
+* **period_length** Number of datapoints within one Period (e.g. 12 for monthly recorded data over years)
 
 
 ## References
