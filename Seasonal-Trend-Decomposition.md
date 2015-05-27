@@ -6,9 +6,9 @@ The basic idea of *Seasonal Trend Decomposition* is to filter out seasonality an
 
 ### Error Type
 
-* *stl* `error =  raw_input - stl_seasonal - stl_trend`
-* *median* `error =  raw_input - stl_seasonal - median(raw_input)`
-* *norm* `error =  (raw_input - stl_seasonal - stl_trend) / (stl_seasonal + stl_trend)`
+* **stl** `error =  raw_input - stl_seasonal - stl_trend`
+* **median** `error =  raw_input - stl_seasonal - median(raw_input)`
+* **norm** `error =  (raw_input - stl_seasonal - stl_trend) / (stl_seasonal + stl_trend)`
 
 ### Error Handling
 
@@ -60,8 +60,8 @@ Example:
 * **error_type** Error Handling (see above)
 * **error_params:iqr_scaling** IQR Scaling Factor (Tukeys Method only)
 * **error_params:alpha** Cutoff Percentage (Quantile Method only)
-* optional **error_params:min_th_low** minimum threshold which has to be fallen below before setting the error flag (both methods)
-* **error_params:min_th_up** minimum threshold which has to exceeded before setting the error flag (both methods)
+* [optional]**error_params:min_th_low** minimum threshold which has to be fallen below before setting the error flag (both methods)
+* [optional]**error_params:min_th_up** minimum threshold which has to exceeded before setting the error flag (both methods)
 
 
 ## References
