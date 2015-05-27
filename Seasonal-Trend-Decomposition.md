@@ -12,13 +12,16 @@ There are three options to define the type of deviation:
 For the evaluation of the error, there are two options: 
 
 *Quantile Method*
-Based on the free parameter `alpha`, the anomaly flag gets set according:
-* if `input < quantile(alpha/2) => flag = -1`
-* if `input > quantile(1 - alpha/2) => flag = 1` 
+
+Based on the free parameter `alpha`, the anomaly flag gets set according
+* `input < quantile(alpha/2) => flag = -1`
+* `input > quantile(1 - alpha/2) => flag = 1` 
+
+where `alpha/2` defines the upper and lower cutoff value (e.g. `alpha=0.02` leads to anomalies if the error is above the 99% and below the 1% quantile)
 
 *Tukeys Outlier Filter*
 
-Similar to the Plugin itself, the 25th and 75th quantiles of the error distribution are calculated and 
+Similar to the Plugin itself, the 25th and 75th quantiles of the error distribution are calculated and the flag gets set according
 * `input < quantile_25 + iqr_scaling * iqr => flag = -1`
 * `input > quantile_75 + iqr_scaling * iqr => flag = 1`
 
