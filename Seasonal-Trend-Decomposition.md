@@ -53,9 +53,14 @@ Example:
 }
 ```
 * **metric** Regex for TimeStamped Metric Values
-* **period_length** Number of datapoints within one Period (e.g. 12 for monthly recorded data over years)
-
-
+* **period_length** Number of datapoints within one Period (e.g. 12 for monthly recorded datapoints)
+* **seasons** Number of Periods one wants to look at (e.g. years of recording for monthly data)
+* **error_type** Type of Error (see above)
+* **default** used default value for missing datapoints 
+* **error_type** Error Handling (see above)
+* **error_params** "scaling": 2,
+                  "min_th_up": 0.1,
+                  "min_th_low": -0.1,
 ## References
 
 [1] https://stat.ethz.ch/R-manual/R-patched/library/stats/html/stl.html
