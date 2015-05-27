@@ -4,12 +4,13 @@ The basic idea of *Seasonal Trend Decomposition* is to filter out seasonality an
 
 ## Evaluation
 
-There are three options to define the type of deviation:
+### Type of deviation
+
 * *stl* `error =  raw_input - stl_seasonal - stl_trend`
 * *median* `error =  raw_input - stl_seasonal - median(raw_input)`
 * *norm* `error =  (raw_input - stl_seasonal - stl_trend) / (stl_seasonal + stl_trend)`
 
-For the evaluation of the error, there are two options: 
+### Erro Handling
 
 *Quantile Method*
 
