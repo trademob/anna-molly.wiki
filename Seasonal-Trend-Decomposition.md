@@ -20,7 +20,7 @@ Based on the free parameter `alpha`, the anomaly flag gets set according
 
 where `alpha/2` defines the upper and lower cutoff value (e.g. `alpha=0.02` leads to anomalies if the error is above the 99% and below the 1% quantile)
 
-*Tukeys Outlier Filter*
+*Tukeys Method*
 
 Similar to the Plugin itself, the 25th and 75th quantiles of the error distribution are calculated and the flag gets set according
 * `input < quantile_25 + iqr_scaling * iqr => flag = -1`
