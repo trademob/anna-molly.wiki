@@ -22,7 +22,7 @@ Similar to the Plugin itself, the 25th and 75th quantiles of the error distribut
 * `input < quantile_25 + iqr_scaling * iqr => flag = -1`
 * `input > quantile_75 + iqr_scaling * iqr => flag = 1`
 
-where `k` is a free choosable parameter (default: `k = 1.5`)
+where `iqr_scaling` is a free choosable parameter (default: `iqr_scaling = 1.5`)
 
 
 
