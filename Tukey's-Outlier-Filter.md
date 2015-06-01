@@ -5,8 +5,6 @@ To detect outliers within a distribution of data points, a method based on [1] i
 
 ## Evaluation
 
-## Evaluation
-
 The 25th and 75th quantiles of the error distribution have to be given in the metric store and the flag gets set according
 * `input < quantile_25 - iqr_scaling * iqr => flag = -1`
 * `input > quantile_75 + iqr_scaling * iqr => flag = 1`
