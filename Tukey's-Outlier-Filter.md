@@ -10,28 +10,20 @@ To detect outliers within a distribution of data points, a method based on [1] i
 ```json
 {  
     "TukeysFilter": {
-        "service1:cpu_avg": {
-            "metric": "service1.requests.count",
-            "period_length": 5,
-            "seasons": 2,
-            "error_type": "norm",
-            "default": 0,
-            "error_handling": "tukey",
-            "error_params": {
-                "scaling": 2,
-                "min_th_up": 0.1,
-                "min_th_low": -0.1,
-            }
-        }
-    }
-}
+        "service1:eu:cpu": {
+            "quantile_25": "service.service1.eu.quantile_25*",
+            "quantile_75": "service.service1.eu.quantile_75*",
+            "iqr_scaling": 1.5,
+            "metrics": "host*region:eu*cpu*",
+            "default": 0
+        },
 ```
-* **metric** Regex for TimeStamped Metric Values
-* **period_length** Number of datapoints within one Period (e.g. 12 for monthly recorded datapoints)
-* **seasons** Number of Periods one wants to look at (e.g. years of recording for monthly data)
-* **error_type** Type of Error (see above)
+* **quantile_25** Expression for Quantile_25 Metrics
+* **quantile_75** Expression for Quantile_25 Metrics
+* **metrics** Expression for (e.g.) Instance Metrics to compare with Quantile_25/Quantile_75
+* **iqr_scaling** Sensitivity Factor for Scaling of Inter Quartile Range
 * **default** used default value for missing datapoints 
-* **error_type** Error Handling (see above)
+
 
 ## Use Cases
 
