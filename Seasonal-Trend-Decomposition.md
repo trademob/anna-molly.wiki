@@ -23,7 +23,7 @@ where `alpha/2` defines the upper and lower cutoff value (e.g. `alpha=0.02` lead
 *Tukeys Method*
 
 Similar to the Plugin itself, the 25th and 75th quantiles of the error distribution are calculated and the flag gets set according
-* `input < quantile_25 + iqr_scaling * iqr => flag = -1`
+* `input < quantile_25 - iqr_scaling * iqr => flag = -1`
 * `input > quantile_75 + iqr_scaling * iqr => flag = 1`
 
 where `iqr_scaling` is a free choosable parameter (default: `iqr_scaling = 1.5`)
