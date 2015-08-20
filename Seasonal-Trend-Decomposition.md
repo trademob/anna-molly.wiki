@@ -36,17 +36,20 @@ Example:
 ```json
 {  
     "SeasonalDecomposition": {
-        "service1:requests": {
-            "metric": "service1.requests.count",
-            "period_length": 5,
-            "seasons": 2,
-            "error_type": "norm",
-            "default": 0,
-            "error_handling": "tukey",
-            "error_params": {
-                "scaling": 2,
-                "min_th_up": 0.1,
-                "min_th_low": -0.1,
+        "scheduler_options": {},
+        "worker_options": {
+            "service1:requests": {
+                "metric": "service1.requests.count",
+                "period_length": 5,
+                "seasons": 2,
+                "error_type": "norm",
+                "default": 0,
+                "error_handling": "tukey",
+                "error_params": {
+                    "scaling": 2,
+                    "min_th_up": 0.1,
+                    "min_th_low": -0.1,
+                }
             }
         }
     }
