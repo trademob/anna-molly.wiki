@@ -17,13 +17,18 @@ where `iqr_scaling` is a free choosable parameter (default: `iqr_scaling = 1.5`)
 ```json
 {  
     "TukeysFilter": {
-        "service1:eu:cpu": {
-            "quantile_25": "service.service1.eu.quantile_25*",
-            "quantile_75": "service.service1.eu.quantile_75*",
-            "iqr_scaling": 1.5,
-            "metrics": "host*region:eu*cpu*",
-            "default": 0
-        },
+        "scheduler_options": {},
+        "worker_options": {
+            "service1:eu:cpu": {
+                "quantile_25": "service.service1.eu.quantile_25*",
+                "quantile_75": "service.service1.eu.quantile_75*",
+                "iqr_scaling": 1.5,
+                "metrics": "host*region:eu*cpu*",
+                "default": 0
+            }
+        }
+    }
+}
 ```
 * **quantile_25** Expression for Quantile_25 Metrics
 * **quantile_75** Expression for Quantile_25 Metrics
