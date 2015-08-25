@@ -29,6 +29,7 @@ Example:
                 "metric": "service1.requests.count*",
                 "period_length": 5,
                 "seasons": 2,
+                "interval": 10,
                 "error_params": {
                     "error_type": "norm",
                     "error_handling": "tukey",
@@ -41,6 +42,7 @@ Example:
                 "metric": "service1.requests.count*",
                 "period_length": 5,
                 "seasons": 2,
+                "interval": 10,
                 "error_params": {
                     "error_type": "norm",
                     "error_handling": "quantile",
@@ -54,6 +56,7 @@ Example:
 * **metric** Regex for TimeStamped Metric Values
 * **period_length** Number of datapoints within one period (e.g. 12 for monthly recorded datapoints given a period of a year)
 * **seasons** Number of Periods one wants to look at (e.g. years of recording)
+* **interval** Interval between datapoints in seconds to fill up missing datapoints
 * [optional/default: norm] **error_params:error_type** Type of Error (either normalized or absolute)
 * [optional/default: tukey] **error_params:error_type** Error Handling (either Tukey or Quantile method)
 * [optional/default: 1.5] **error_params:scaling** IQR Scaling Factor (Tukeys Method only)
