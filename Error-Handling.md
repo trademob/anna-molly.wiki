@@ -16,5 +16,6 @@ Similar to the Plugin itself, the 25th and 75th quantiles of the error distribut
 
 where `scaling` [default: 1.5] is an optional parameter. Bigger values of `scaling` lead to a less sensitive alerting.
 
+*Additional thresholds*
 
 For both methods minimum deviation thresholds can be set (see configuration example of the plugin). If those thresholds are active, the error flag is only set, if error not only fulfills the above requirements but also is above the `minimum_upper_threshold` or below the `minimum_lower_threshold` respectively.
