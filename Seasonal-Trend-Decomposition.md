@@ -54,8 +54,8 @@ Example:
 * **metric** Regex for TimeStamped Metric Values
 * **period_length** Number of datapoints within one period (e.g. 12 for monthly recorded datapoints given a period of a year)
 * **seasons** Number of Periods one wants to look at (e.g. years of recording)
-* [optional/default: norm] **error_type** Type of Error (either normalized or absolute)
-* [optional/default: tukey] **error_type** Error Handling (either Tukey or Quantile method)
+* [optional/default: norm] **error_params:error_type** Type of Error (either normalized or absolute)
+* [optional/default: tukey] **error_params:error_type** Error Handling (either Tukey or Quantile method)
 * [optional/default: 1.5] **error_params:scaling** IQR Scaling Factor (Tukeys Method only)
 * [optional/default: 0.01] **error_params:alpha** Cutoff Percentile (Quantile Method only)
 * [optional] **error_params:minimal_lower_threshold** minimum threshold which needs to be fallen below before setting the error flag (both methods)
