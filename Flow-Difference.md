@@ -1,6 +1,6 @@
 ## Algorithm 
 
-The basic idea of the *Flow Plugin* [1] is to detect data leaks within service layers. It is calculating the difference of two time series and evaluates the deviations. If the deviation is seen as an anomaly an error flag is set.
+The basic idea of the *Flow Plugin* is to detect data leaks within service layers. It is calculating the difference of two time series and evaluates the deviations. If the deviation is seen as an anomaly an error flag is set.
 
 ## Evaluation
 
