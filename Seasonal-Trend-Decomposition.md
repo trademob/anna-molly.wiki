@@ -13,7 +13,7 @@ The basic idea of *Seasonal Trend Decomposition* [1] is to filter out seasonalit
 
 ### Error Handling
 
-see Error Handling
+see [here](Error Handling)
 
 
 ## Configuration
