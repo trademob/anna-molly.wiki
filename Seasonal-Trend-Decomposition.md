@@ -6,27 +6,14 @@ The basic idea of *Seasonal Trend Decomposition* [1] is to filter out seasonalit
 
 ### Error Type
 
-* **stl** `error =  raw_input - stl_seasonal - stl_trend`
-* **median** `error =  raw_input - stl_seasonal - median(raw_input)`
-* **norm** `error =  (raw_input - stl_seasonal - stl_trend) / (stl_seasonal + stl_trend)`
+'stl_model = stl_seasonal - stl_trend'
+
+* **abs** `error_abs =  raw_input - stl_model`
+* **norm** `error_norm =  error_abs > 0 ? error_abs / raw_input : error_abs / stl_model`
 
 ### Error Handling
 
-*Quantile Method*
-
-Based on the free parameter `alpha`, the anomaly flag gets set according
-* `input < quantile(alpha/2) => flag = -1`
-* `input > quantile(1 - alpha/2) => flag = 1` 
-
-where `alpha/2` defines the upper and lower cutoff value (e.g. `alpha=0.02` leads to anomalies if the error is above the 99% and below the 1% quantile)
-
-*Tukeys Method*
-
-Similar to the Plugin itself, the 25th and 75th quantiles of the error distribution are calculated and the flag gets set according
-* `input < quantile_25 - iqr_scaling * iqr => flag = -1`
-* `input > quantile_75 + iqr_scaling * iqr => flag = 1`
-
-where `iqr_scaling` is a free choosable parameter (default: `iqr_scaling = 1.5`)
+see Error Handling
 
 
 ## Configuration
@@ -39,16 +26,25 @@ Example:
         "scheduler_options": {},
         "worker_options": {
             "service1:requests": {
-                "metric": "service1.requests.count",
+                "metric": "service1.requests.count*",
                 "period_length": 5,
                 "seasons": 2,
-                "error_type": "norm",
-                "default": 0,
-                "error_handling": "tukey",
                 "error_params": {
+                    "error_type": "norm",
+                    "error_handling": "tukey",
                     "scaling": 2,
-                    "min_th_up": 0.1,
-                    "min_th_low": -0.1,
+                    "minimal_upper_threshold": 0.1,
+                    "minimal_lower_threshold": -0.1,
+                }
+            },
+            "service2:requests": {
+                "metric": "service1.requests.count*",
+                "period_length": 5,
+                "seasons": 2,
+                "error_params": {
+                    "error_type": "norm",
+                    "error_handling": "quantile",
+                    "alpha": 0.02
                 }
             }
         }
@@ -56,15 +52,14 @@ Example:
 }
 ```
 * **metric** Regex for TimeStamped Metric Values
-* **period_length** Number of datapoints within one Period (e.g. 12 for monthly recorded datapoints)
-* **seasons** Number of Periods one wants to look at (e.g. years of recording for monthly data)
-* **error_type** Type of Error (see above)
-* **default** used default value for missing datapoints 
-* **error_type** Error Handling (see above)
-* **error_params:iqr_scaling** IQR Scaling Factor (Tukeys Method only)
-* **error_params:alpha** Cutoff Percentage (Quantile Method only)
-* [optional] **error_params:min_th_low** minimum threshold which has to be fallen below before setting the error flag (both methods)
-* [optional] **error_params:min_th_up** minimum threshold which has to exceeded before setting the error flag (both methods)
+* **period_length** Number of datapoints within one period (e.g. 12 for monthly recorded datapoints given a period of a year)
+* **seasons** Number of Periods one wants to look at (e.g. years of recording)
+* [optional/default: norm] **error_type** Type of Error (either normalized or absolute)
+* [optional/default: tukey] **error_type** Error Handling (either Tukey or Quantile method)
+* [optional/default: 1.5] **error_params:scaling** IQR Scaling Factor (Tukeys Method only)
+* [optional/default: 0.01] **error_params:alpha** Cutoff Percentile (Quantile Method only)
+* [optional] **error_params:minimal_lower_threshold** minimum threshold which needs to be fallen below before setting the error flag (both methods)
+* [optional] **error_params:minimal_upper_threshold** minimum threshold which has to exceeded before setting the error flag (both methods)
 
 
 ## References
