@@ -6,10 +6,10 @@ The basic idea of *Seasonal Trend Decomposition* [1] is to filter out seasonalit
 
 ### Error Type
 
-'stl_model = stl_seasonal - stl_trend'
+`stl_model = stl_seasonal - stl_trend`
 
-* **abs** `error_abs =  raw_input - stl_model`
-* **norm** `error_norm =  error_abs > 0 ? error_abs / raw_input : error_abs / stl_model`
+* `error_abs =  raw_input - stl_model`
+* `error_norm =  error_abs > 0 ? error_abs / raw_input : error_abs / stl_model`
 
 ### Error Handling
 
