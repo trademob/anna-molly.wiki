@@ -58,7 +58,7 @@ Example:
 * **seasons** Number of Periods one wants to look at (e.g. years of recording)
 * **interval** Interval between datapoints in seconds to fill up missing datapoints
 * [optional/default: norm] **error_params:error_type** Type of Error (either normalized or absolute)
-* [optional/default: tukey] **error_params:error_type** Error Handling (either Tukey or Quantile method)
+* [optional/default: tukey] **error_params:error_handling** Error Handling (either Tukey or Quantile method)
 * [optional/default: 1.5] **error_params:scaling** IQR Scaling Factor (Tukeys Method only)
 * [optional/default: 0.01] **error_params:alpha** Cutoff Percentile (Quantile Method only)
 * [optional] **error_params:minimal_lower_threshold** minimum threshold which needs to be fallen below before setting the error flag (both methods)
